@@ -1,0 +1,52 @@
+{
+  "name": "@agents-eco/reasoning",
+  "version": "0.1.0",
+  "description": "Reasoning module for AI agents — ReAct, Chain-of-Thought, Tree-of-Thought with HuggingFace SmolAgents and OpenAI-compatible backends. Built for agents.eco.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "agents",
+    "ai",
+    "reasoning",
+    "react",
+    "chain-of-thought",
+    "tree-of-thought",
+    "smolagents",
+    "huggingface",
+    "agents-eco",
+    "agentic"
+  ],
+  "license": "MIT",
+  "author": "agents.eco",
+  "homepage": "https://agents.eco",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agents-eco/reasoning"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  }
+}
