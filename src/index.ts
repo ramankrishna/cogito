@@ -13,7 +13,6 @@ export {
   veniceBackend,
   groqBackend,
   ollamaBackend,
-  agentsEcoBackend,
 } from "./backends/openai.js";
 
 export {
