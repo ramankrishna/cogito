@@ -6,17 +6,17 @@
 
 <p align="center">
   <strong>Multi-strategy reasoning for AI agents — ReAct, Chain-of-Thought, Tree-of-Thought.</strong><br/>
-  Built by <a href="https://agents.eco">agents.eco</a> — the decentralized AI agent economy.
+  Built for Bottensor.
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@agents-eco/reasoning"><img src="https://img.shields.io/npm/v/@agents-eco/reasoning?style=flat-square" alt="npm" /></a>
-  <a href="https://github.com/agents-eco/reasoning/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /></a>
-  <a href="https://github.com/agents-eco/reasoning"><img src="https://img.shields.io/github/stars/agents-eco/reasoning?style=flat-square" alt="GitHub stars" /></a>
+  <a href="https://www.npmjs.com/package/@bottensor/cogito"><img src="https://img.shields.io/npm/v/@bottensor/cogito?style=flat-square" alt="npm" /></a>
+  <a href="https://github.com/ramankrishna/cogito/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/ramankrishna/cogito"><img src="https://img.shields.io/github/stars/ramankrishna/cogito?style=flat-square" alt="GitHub stars" /></a>
 </p>
 
 ```
-npm install @agents-eco/reasoning
+npm install @bottensor/cogito
 ```
 
 ---
@@ -35,7 +35,7 @@ Three reasoning strategies, each suited to different problem types:
 
 Two backend categories:
 
-- **OpenAI-compatible** — OpenAI, Venice, Groq, Ollama, agents.eco. Any API that speaks the OpenAI chat format.
+- **OpenAI-compatible** — OpenAI, Venice, Groq, Ollama. Any API that speaks the OpenAI chat format.
 - **HuggingFace** — Inference API (serverless), Inference Endpoints (dedicated), or self-hosted TGI. Run SmolAgents-recommended models like Qwen, Llama, DeepSeek.
 
 ## Quick Start
@@ -43,7 +43,7 @@ Two backend categories:
 ### ReAct with Tool Calling
 
 ```typescript
-import { ReasoningEngine, veniceBackend } from "@agents-eco/reasoning";
+import { ReasoningEngine, veniceBackend } from "@bottensor/cogito";
 
 const engine = new ReasoningEngine(
   veniceBackend(process.env.VENICE_API_KEY!, "qwen3-4b"),
@@ -73,7 +73,7 @@ console.log(`Steps: ${result.steps.length}, LLM calls: ${result.llmCalls}`);
 ### Chain-of-Thought
 
 ```typescript
-import { ReasoningEngine, openaiBackend } from "@agents-eco/reasoning";
+import { ReasoningEngine, openaiBackend } from "@bottensor/cogito";
 
 const engine = new ReasoningEngine(
   openaiBackend(process.env.OPENAI_API_KEY!, "gpt-4o"),
@@ -95,7 +95,7 @@ for (const step of result.steps) {
 ### Tree-of-Thought
 
 ```typescript
-import { ReasoningEngine, groqBackend } from "@agents-eco/reasoning";
+import { ReasoningEngine, groqBackend } from "@bottensor/cogito";
 
 const engine = new ReasoningEngine(
   groqBackend(process.env.GROQ_API_KEY!, "llama-3.3-70b-versatile"),
@@ -114,7 +114,7 @@ console.log(`Explored ${result.steps.filter(s => s.type === "thought").length} b
 ### HuggingFace / SmolAgents Models
 
 ```typescript
-import { ReasoningEngine, hfInferenceBackend, SMOLAGENTS_MODELS } from "@agents-eco/reasoning";
+import { ReasoningEngine, hfInferenceBackend, SMOLAGENTS_MODELS } from "@bottensor/cogito";
 
 // Serverless Inference API
 const engine = new ReasoningEngine(
@@ -126,7 +126,7 @@ const result = await engine.reason("Explain the Riemann hypothesis.");
 ```
 
 ```typescript
-import { hfEndpointBackend, tgiBackend } from "@agents-eco/reasoning";
+import { hfEndpointBackend, tgiBackend } from "@bottensor/cogito";
 
 // Dedicated Inference Endpoint
 const endpoint = hfEndpointBackend(
@@ -141,7 +141,7 @@ const local = tgiBackend("http://localhost:8080");
 ### Local with Ollama
 
 ```typescript
-import { ReasoningEngine, ollamaBackend } from "@agents-eco/reasoning";
+import { ReasoningEngine, ollamaBackend } from "@bottensor/cogito";
 
 const engine = new ReasoningEngine(
   ollamaBackend("llama3.2"),
@@ -180,7 +180,7 @@ const result = await engine.reason("What are the trade-offs between B-trees and 
 │  ┌────────────────────────▼────────────────────────────┐  │
 │  │                  LLM Backends                        │  │
 │  │                                                      │  │
-│  │  OpenAI  Venice  Groq  Ollama  agents.eco            │  │
+│  │  OpenAI  Venice  Groq  Ollama                         │  │
 │  │  HuggingFace (Inference API / Endpoints / TGI)       │  │
 │  └─────────────────────────────────────────────────────┘  │
 └──────────────────────────────────────────────────────────┘
@@ -259,17 +259,17 @@ Pre-configured model constants for HuggingFace:
 | `mistral` | mistralai/Mistral-Small-24B-Instruct-2501 | Compact but capable |
 
 ```typescript
-import { SMOLAGENTS_MODELS } from "@agents-eco/reasoning";
+import { SMOLAGENTS_MODELS } from "@bottensor/cogito";
 console.log(SMOLAGENTS_MODELS.qwen72b); // "Qwen/Qwen2.5-72B-Instruct"
 ```
 
 ## Integration with Open Agentic Framework
 
-Use as the reasoning backend for [@agents-eco/open-agentic-framework](https://github.com/agents-eco/open-agentic-framework):
+Use as the reasoning backend for [@bottensor/forge](https://github.com/ramankrishna/forge):
 
 ```typescript
-import { Agent } from "@agents-eco/open-agentic-framework";
-import { ReasoningEngine, veniceBackend } from "@agents-eco/reasoning";
+import { Agent } from "@bottensor/forge";
+import { ReasoningEngine, veniceBackend } from "@bottensor/cogito";
 
 const reasoning = new ReasoningEngine(
   veniceBackend(process.env.VENICE_API_KEY!, "qwen3-4b"),
@@ -356,10 +356,10 @@ We welcome contributions. This project is early and there is room to shape its d
 
 ## License
 
-MIT — [agents.eco](https://agents.eco)
+MIT — Bottensor
 
 ---
 
 <p align="center">
-  Built by <a href="https://agents.eco">agents.eco</a> — the decentralized AI agent economy.
+  Built for Bottensor.
 </p>

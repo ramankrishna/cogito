@@ -2,7 +2,7 @@ import type { LLMBackend, ChatMessage, CompletionOptions, LLMResponse } from "..
 
 /**
  * OpenAI-compatible LLM backend.
- * Works with OpenAI, Venice, Groq, Ollama, agents.eco, or any compatible API.
+ * Works with OpenAI, Venice, Groq, Ollama, or any compatible API.
  */
 export class OpenAIBackend implements LLMBackend {
   readonly name: string;
@@ -100,13 +100,4 @@ export function groqBackend(apiKey: string, model: string = "llama-3.3-70b-versa
 
 export function ollamaBackend(model: string = "llama3.2", baseUrl: string = "http://localhost:11434/v1"): OpenAIBackend {
   return new OpenAIBackend({ name: "ollama", apiKey: "", baseUrl, model });
-}
-
-export function agentsEcoBackend(apiKey: string, model: string = "qwen3-4b"): OpenAIBackend {
-  return new OpenAIBackend({
-    name: "agents.eco",
-    apiKey,
-    baseUrl: "https://agents-eco-dfc6baa9f955.herokuapp.com/v1",
-    model,
-  });
 }

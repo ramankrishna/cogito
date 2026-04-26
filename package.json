@@ -1,7 +1,7 @@
 {
-  "name": "@agents-eco/reasoning",
+  "name": "@bottensor/cogito",
   "version": "0.1.0",
-  "description": "Reasoning module for AI agents — ReAct, Chain-of-Thought, Tree-of-Thought with HuggingFace SmolAgents and OpenAI-compatible backends. Built for agents.eco.",
+  "description": "Multi-strategy reasoning for AI agents — ReAct, Chain-of-Thought, Tree-of-Thought with HuggingFace SmolAgents and OpenAI-compatible backends. Built for Bottensor.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -20,7 +20,8 @@
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf dist",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run clean && npm run build"
   },
   "keywords": [
     "agents",
@@ -31,15 +32,18 @@
     "tree-of-thought",
     "smolagents",
     "huggingface",
-    "agents-eco",
+    "bottensor",
     "agentic"
   ],
   "license": "MIT",
-  "author": "agents.eco",
-  "homepage": "https://agents.eco",
+  "author": "Bottensor",
+  "homepage": "https://github.com/ramankrishna/cogito",
   "repository": {
     "type": "git",
-    "url": "https://github.com/agents-eco/reasoning"
+    "url": "https://github.com/ramankrishna/cogito"
+  },
+  "bugs": {
+    "url": "https://github.com/ramankrishna/cogito/issues"
   },
   "publishConfig": {
     "access": "public"
